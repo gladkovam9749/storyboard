@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ru" style="background:#0D0D12!important">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#0D0D12">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Видео через сториборд · Нейрохаки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Onest:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0D12;
+    --header-text: #F4F2FF;
+    --surface: #13131A;
+    --surface2: #1A1A24;
+    --border: #252530;
+    --accent: #9B7FFF;
+    --accent2: #FF7AC6;
+    --accent3: #7FFFD4;
+    --text: #F4F2FF;
+    --text-muted: #B0AEBF;
+    --text-dim: #7A788A;
+    --prompt-bg: #0A0A10;
+    --prompt-border: #2A2540;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root { color-scheme: dark; }
+
+  html {
+    background: #0D0D12 !important;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0D0D12 !important;
+    color: #F4F2FF !important;
+    font-family: 'Onest', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(155, 127, 255, 0.1);
+    border: 1px solid rgba(155, 127, 255, 0.25);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .tag::before {
+    content: '#';
+    opacity: 0.6;
+  }
+
+  h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(26px, 5vw, 38px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #FFFFFF;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: #C8C6D8;
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 520px;
+  }
+
+  /* STEPS NAV */
+  .steps-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .step-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .step-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(155, 127, 255, 0.06);
+  }
+
+  .step-num {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #9896AA;
+    flex-shrink: 0;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section:nth-child(2) { animation-delay: 0.15s; }
+  .section:nth-child(3) { animation-delay: 0.25s; }
+  .section:nth-child(4) { animation-delay: 0.35s; }
+  .section:nth-child(5) { animation-delay: 0.45s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(155, 127, 255, 0.1);
+    border: 1px solid rgba(155, 127, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+
+  .where {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .where svg {
+    width: 12px;
+    height: 12px;
+    opacity: 0.5;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.75;
+  }
+
+  /* PROMPT BLOCK */
+  .prompt-wrap {
+    background: var(--prompt-bg);
+    border: 1px solid var(--prompt-border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .prompt-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .prompt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--prompt-border);
+    background: rgba(155, 127, 255, 0.03);
+  }
+
+  .prompt-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #9896AA;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(155, 127, 255, 0.1);
+    border: 1px solid rgba(155, 127, 255, 0.2);
+    color: var(--accent);
+    font-family: 'Onest', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    background: rgba(155, 127, 255, 0.2);
+    border-color: var(--accent);
+  }
+
+  .copy-btn.copied {
+    background: rgba(127, 255, 212, 0.1);
+    border-color: rgba(127, 255, 212, 0.3);
+    color: var(--accent3);
+  }
+
+  .copy-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .prompt-body {
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: #E8E4F8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .prompt-body .comment {
+    color: #9896AA;
+    font-style: italic;
+  }
+
+  .prompt-body .rule {
+    color: #FF7AC6;
+  }
+
+  .prompt-body .keyword {
+    color: var(--accent3);
+  }
+
+  /* NOTE */
+  .note {
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 200, 80, 0.04);
+    border: 1px solid rgba(255, 200, 80, 0.12);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #C8B87A;
+    line-height: 1.65;
+  }
+
+  .note-icon {
+    flex-shrink: 0;
+    font-size: 15px;
+    margin-top: 1px;
+  }
+
+  .note strong {
+    color: #E8D080;
+    font-weight: 500;
+  }
+
+  /* WARNING NOTE */
+  .note.warn {
+    background: rgba(255, 100, 100, 0.04);
+    border-color: rgba(255, 100, 100, 0.15);
+    color: #C88A8A;
+  }
+
+  .note.warn strong {
+    color: #E8A0A0;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* CHEATSHEET */
+  .cheatsheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .cheatsheet-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cheatsheet-header h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .cheatsheet-icon {
+    font-size: 16px;
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s ease;
+  }
+
+  .step-row:last-child { border-bottom: none; }
+  .step-row:hover { background: rgba(155, 127, 255, 0.03); }
+
+  .step-label {
+    padding: 14px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    background: rgba(155, 127, 255, 0.03);
+    font-weight: 500;
+  }
+
+  .step-text {
+    padding: 14px 20px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    display: flex;
+    align-items: center;
+  }
+
+  .step-text .arrow {
+    color: #9896AA;
+    margin: 0 6px;
+    font-size: 11px;
+  }
+
+  .step-text .tool {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+    gap: 12px;
+  }
+
+  .footer-brand {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9896AA;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-brand span {
+    color: var(--accent);
+  }
+
+  .footer-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #9896AA;
+  }
+
+  /* GLOW DECORATIONS */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-1 {
+    width: 400px;
+    height: 400px;
+    background: rgba(155, 127, 255, 0.06);
+    top: -100px;
+    right: -100px;
+  }
+
+  .glow-2 {
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 122, 198, 0.04);
+    bottom: 20%;
+    left: -80px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 16px 60px; }
+
+    .header { padding: 40px 0 32px; margin-bottom: 32px; }
+
+    h1 { font-size: 26px; }
+
+    .subtitle { font-size: 14px; }
+
+    .steps-nav {
+      gap: 6px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      font-size: 12px;
+      padding: 7px 12px;
+      gap: 6px;
+    }
+
+    .step-num { width: 18px; height: 18px; font-size: 9px; }
+
+    .section { margin-bottom: 36px; }
+
+    .section-header { gap: 10px; margin-bottom: 16px; }
+
+    .section-num { font-size: 10px; padding: 3px 8px; }
+
+    h2 { font-size: 16px; }
+
+    .where { font-size: 10px; padding: 5px 10px; }
+
+    .desc { font-size: 13px; margin-bottom: 16px; }
+
+    .prompt-toolbar { padding: 10px 14px; }
+
+    .prompt-label { font-size: 10px; }
+
+    .copy-btn { font-size: 11px; padding: 5px 10px; }
+
+    .prompt-body {
+      padding: 14px;
+      font-size: 11.5px;
+      line-height: 1.85;
+    }
+
+    .note { font-size: 12px; padding: 12px 14px; gap: 10px; }
+
+    .note-icon { font-size: 14px; }
+
+    /* Cheatsheet mobile */
+    .step-row { grid-template-columns: 58px 1fr; }
+
+    .step-label { font-size: 10px; padding: 12px 10px; }
+
+    .step-text {
+      font-size: 12px;
+      padding: 12px 14px;
+      flex-wrap: wrap;
+      gap: 2px;
+      line-height: 1.6;
+    }
+
+    .cheatsheet-header { padding: 14px 16px; }
+
+    .cheatsheet-header h3 { font-size: 13px; }
+
+    .footer { margin-top: 48px; padding-top: 24px; }
+
+    .footer-brand { font-size: 12px; }
+
+    .glow-1 { width: 250px; height: 250px; }
+    .glow-2 { width: 200px; height: 200px; }
+  }
+</style>
+</head>
+<body style="background:#0D0D12!important;color:#F4F2FF!important">
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="tag">видеоИИ</div>
+    <h1>Видео через <span>сториборд</span><br>в Syntx</h1>
+    <p class="subtitle">Файл с промптами к видеоуроку. Четыре шага — карта персонажа, идея, сториборд, оживление.</p>
+  </div>
+
+  <!-- NAV -->
+  <div class="steps-nav">
+    <a class="step-pill" href="#step1"><span class="step-num">1</span> Карта персонажа</a>
+    <a class="step-pill" href="#step0"><span class="step-num">2</span> Идея</a>
+    <a class="step-pill" href="#step2"><span class="step-num">3</span> Сториборд</a>
+    <a class="step-pill" href="#step3"><span class="step-num">4</span> Оживление</a>
+    <a class="step-pill" href="#cheatsheet"><span class="step-num">→</span> Шпаргалка</a>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="section" id="step1">
+    <div class="section-header">
+      <span class="section-num">ШАГ 1</span>
+      <h2>Карта персонажа</h2>
+    </div>
+
+    <div class="where">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Syntx → Текст → Claude (или ChatGPT)
+    </div>
+
+    <p class="desc">Отправьте этот промпт первым сообщением. Затем — в следующем сообщении — опишите персонажа текстом и/или прикрепите его фото.</p>
+
+    <div class="prompt-wrap">
+      <div class="prompt-toolbar">
+        <span class="prompt-label">промпт · карта персонажа</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'p1')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Скопировать
+        </button>
+      </div>
+      <div class="prompt-body" id="p1">Ты помогаешь создавать карты персонажей — это коллажи, где один и тот же герой показан с разных ракурсов на одном изображении.
+
+Правила работы:
+— Если пользователь прикрепил фото: промпт начинается с @image, главный ориентир — фото, текст его дополняет
+— Если фото нет: строишь промпт только по текстовому описанию
+— Формат всегда одинаковый: 1 вертикальный кадр слева (~40% ширины) + сетка 2×2 справа (4 кадра по ~30%)
+— Все 5 кадров — один и тот же персонаж, белый фон #FFFFFF, без теней, без надписей
+— Промпты только на английском
+
+Жди описание или фото персонажа.</div>
+    </div>
+
+    <div class="note">
+      <span class="note-icon">💡</span>
+      <span>После того как Claude напишет промпт — скопируйте его и перейдите в <strong>Дизайн → GPT Image 2</strong>. Вставьте промпт и прикрепите фото персонажа, если есть.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 0 -->
+  <div class="section" id="step0">
+    <div class="section-header">
+      <span class="section-num" style="background:rgba(127,255,212,0.1);border-color:rgba(127,255,212,0.2);color:#7FFFD4">ШАГ 2</span>
+      <h2>Идея для видео</h2>
+    </div>
+
+    <div class="where">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Syntx → Текст → Claude (или ChatGPT)
+    </div>
+
+    <p class="desc">Если идея уже есть — пропускайте этот шаг и сразу переходите к сториборду. Если нет — не проблема. Опишите Клоду что угодно: тему, настроение, героя, даже одно слово. Можно текстом или голосовым. Он придумает историю с готовой структурой, и в конце даст одно предложение — описание для сториборда.</p>
+
+    <div class="prompt-wrap">
+      <div class="prompt-toolbar">
+        <span class="prompt-label">промпт · идея для видео</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'p0')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Скопировать
+        </button>
+      </div>
+      <div class="prompt-body" id="p0">Помоги придумать идею для короткого видео длительностью 15 секунд.
+
+На основе моего описания сформулируй чёткую идею с простой структурой:
+— Завязка (что происходит в начале)
+— Развитие (ключевое действие или поворот)
+— Финал (чем заканчивается)
+
+Требования:
+— История должна уложиться ровно в 15 секунд
+— Один главный герой, одна локация, одно действие
+— Никаких сложных сцен — только то, что можно нарисовать и оживить
+— В конце одним предложением: краткое описание идеи для сториборда
+
+Жди моё описание.</div>
+    </div>
+
+    <div class="note">
+      <span class="note-icon">💡</span>
+      <span>Последнее предложение — «краткое описание для сториборда» — это именно то, что вставляете в <strong>Шаг 2</strong> как идею видео. Цепочка замыкается.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 2 -->
+  <div class="section" id="step2">
+    <div class="section-header">
+      <span class="section-num">ШАГ 3</span>
+      <h2>Сториборд</h2>
+    </div>
+
+    <div class="where">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Syntx → Текст → Claude (или ChatGPT)
+    </div>
+
+    <p class="desc">Отправьте этот промпт первым сообщением. Затем прикрепите карту персонажа и кратко опишите идею видео. Стиль указывайте по желанию.</p>
+
+    <div class="prompt-wrap">
+      <div class="prompt-toolbar">
+        <span class="prompt-label">промпт · сториборд</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'p2')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Скопировать
+        </button>
+      </div>
+      <div class="prompt-body" id="p2">Ты помогаешь создавать сториборды для коротких видео.
+
+Сториборд — одно изображение с сеткой из 12 кадров (3×4), где вся история разложена по ключевым моментам. Каждый кадр должен содержать подпись прямо на изображении.
+
+Когда я пришлю карту персонажа и идею:
+— Раздели историю на 12 кадров (сетка 3×4)
+— Сохрани внешность героя точно по карте
+— Соблюдай структуру: завязка → развитие → кульминация → финал
+— Чередуй ракурсы: общий план, средний, крупный
+— Стиль — бери из описания, если не указан — определи по контексту
+
+Каждый кадр в промпте должен содержать:
+— Номер панели и тайм-код (например: Panel 1 · 00:00–01:15)
+— Тип ракурса (Wide / Medium / Close-up и т.д.)
+— Одно предложение: что происходит в кадре
+— Действие или реплика героя (или None)
+
+Эти подписи размещаются под каждым кадром прямо на листе сториборда — как в профессиональной анимационной раскадровке. Благодаря этому при оживлении в SeeDance не нужно писать дополнительный промпт — вся информация уже на изображении.
+
+Промпт пиши на английском, оптимизированный под GPT Image 2.
+
+Жди карту персонажа и описание идеи.</div>
+    </div>
+
+    <div class="note">
+      <span class="note-icon">💡</span>
+      <span>После того как Claude напишет промпт — перейдите в <strong>Дизайн → GPT Image 2</strong>. Настройки: версия 2 · соотношение 16:9 · разрешение 2K. Вставьте промпт и прикрепите карту персонажа.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STEP 3 -->
+  <div class="section" id="step3">
+    <div class="section-header">
+      <span class="section-num">ШАГ 4</span>
+      <h2>Оживление в SeeDance</h2>
+    </div>
+
+    <div class="where">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Syntx → Видео → SeeDance 2.0
+    </div>
+
+    <p class="desc">Настройки перед отправкой: разрешение 1080 · режим Pro · соотношение 16:9 · длительность до 15 сек. Прикрепите сториборд и карту персонажа, затем вставьте промпт.</p>
+
+    <div class="prompt-wrap">
+      <div class="prompt-toolbar">
+        <span class="prompt-label">промпт · оживление</span>
+        <button class="copy-btn" onclick="copyPrompt(this, 'p3')">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Скопировать
+        </button>
+      </div>
+      <div class="prompt-body" id="p3">Animate this storyboard as a full video, following the sequence of panels exactly. Audio: diegetic sound only — natural ambience, environmental foley, subject-driven sound. No text overlays.</div>
+    </div>
+
+    <div class="note warn">
+      <span class="note-icon">⚠️</span>
+      <span><strong>Важно про теги:</strong> после того как прикрепите изображения, к ним добавятся теги. Каждый тег нужно вручную привязать к нужному элементу в тексте промпта — как показано в видео. Без этого шага результат будет непредсказуемым.</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CHEATSHEET -->
+  <div class="section" id="cheatsheet">
+    <div class="section-header">
+      <span class="section-num">ИТОГО</span>
+      <h2>Быстрая шпаргалка</h2>
+    </div>
+
+    <div class="cheatsheet">
+      <div class="cheatsheet-header">
+        <span class="cheatsheet-icon">🗺</span>
+        <h3>Весь маршрут по шагам</h3>
+      </div>
+
+      <div class="step-row">
+        <div class="step-label" style="color:#7FFFD4">Шаг 0</div>
+        <div class="step-text"><span class="tool">Текст → Claude</span><span class="arrow">→</span> промпт для идеи<span class="arrow">→</span> описываем тему / героя<span class="arrow">→</span> получаем готовую структуру</div>
+      </div>
+      <div class="step-row">
+        <div class="step-label">Шаг 1а</div>
+        <div class="step-text"><span class="tool">Текст → Claude</span><span class="arrow">→</span> промпт для карты<span class="arrow">→</span> описание / фото персонажа<span class="arrow">→</span> копируем промпт</div>
+      </div>
+      <div class="step-row">
+        <div class="step-label">Шаг 1б</div>
+        <div class="step-text"><span class="tool">Дизайн → GPT Image 2</span><span class="arrow">→</span> вставляем промпт + фото<span class="arrow">→</span> получаем карту</div>
+      </div>
+      <div class="step-row">
+        <div class="step-label">Шаг 2а</div>
+        <div class="step-text"><span class="tool">Текст → Claude</span><span class="arrow">→</span> промпт для сториборда<span class="arrow">→</span> идея + карта<span class="arrow">→</span> копируем промпт</div>
+      </div>
+      <div class="step-row">
+        <div class="step-label">Шаг 2б</div>
+        <div class="step-text"><span class="tool">Дизайн → GPT Image 2</span> (16:9, 2K)<span class="arrow">→</span> промпт + карта<span class="arrow">→</span> получаем сториборд</div>
+      </div>
+      <div class="step-row">
+        <div class="step-label">Шаг 3</div>
+        <div class="step-text"><span class="tool">Видео → SeeDance 2.0</span> (Pro, 1080, 16:9, 15 сек)<span class="arrow">→</span> сториборд + карта + промпт<span class="arrow">→</span> привязываем теги<span class="arrow">→</span> готово</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Нейро<span>хаки</span></div>
+    <div class="footer-tag">#видеоИИ</div>
+  </div>
+
+</div>
+
+<script>
+  function copyPrompt(btn, id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.classList.add('copied');
+      btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Скопировано`;
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = `<svg viewBox="0 0 16 16" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 11V3a1 1 0 011-1h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Скопировать`;
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
