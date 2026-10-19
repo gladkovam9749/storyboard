@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><title>Нино и её призраки — сценарные концепции</title><meta name="description" content="Два сценарных подхода к нейросериалу по мотивам романа Анны Теплицкой. Семь серий в каждом варианте."><style>
+:root{
+ --paper:#f8f7f5;--white:#fff;--ink:#242427;--muted:#6b6869;--soft:#8a8183;--wine:#713847;--wine-dark:#582635;--wine-wash:#f7f1f2;--stroke:#e4dfdd;--stroke-strong:#d5cac9;--shadow:0 11px 27px rgba(31,26,28,.042),0 2px 7px rgba(31,26,28,.018);
+ --container:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid rgba(113,56,71,.38);outline-offset:3px}
+.shell{max-width:var(--container);width:calc(100% - 64px);margin:0 auto}
+.topbar{height:76px;display:flex;align-items:center;position:sticky;top:0;z-index:15;background:rgba(248,247,245,.96);border-bottom:1px solid var(--stroke);backdrop-filter:blur(18px)}
+.topbar .shell{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:-.035em;font-size:19px;white-space:nowrap}
+.logo__monogram{display:grid;place-items:center;width:37px;height:37px;border:1px solid var(--wine);border-radius:10px;color:var(--wine);font-size:18px;font-weight:700}
+.logo__minor{font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-left:2px}
+.nav{display:flex;align-items:center;gap:27px}.nav a{font-size:13px;color:#575254;font-weight:550;transition:color .2s}.nav a:hover{color:var(--wine)}
+.hero{padding:91px 0 96px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:60px;align-items:center;border-bottom:1px solid var(--stroke)}
+.eyebrow,.section-kicker{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800;color:var(--wine)}
+.eyebrow:before{content:"";width:24px;height:1.5px;background:var(--wine)}
+.hero h1{font-size:clamp(50px,6vw,84px);line-height:1.045;letter-spacing:-.065em;margin:28px 0 28px;font-weight:760}
+.hero h1 span{display:block;color:var(--wine)}
+.hero__desc{font-size:18px;line-height:1.72;max-width:600px;color:#5c5758;margin:0 0 36px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:650;letter-spacing:.01em;border:1px solid var(--stroke-strong);color:#514b4d;border-radius:999px;padding:8px 13px;background:#fff}
+.hero-aside{border-radius:24px;border:1px solid var(--stroke-strong);background:#fff;box-shadow:var(--shadow);min-height:380px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;padding:31px}
+.hero-aside::before{content:"";position:absolute;inset:31px;border:1px solid #e7dede;border-radius:15px;pointer-events:none}
+.hero-aside__top{font-size:12px;color:var(--wine);text-transform:uppercase;letter-spacing:.12em;font-weight:750;z-index:1}
+.hero-aside__num{font-weight:750;font-size:168px;line-height:.72;letter-spacing:-.1em;color:var(--wine);align-self:center;z-index:1;margin-left:-20px;opacity:.94}
+.hero-aside__bottom{z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:13px;line-height:1.5;color:#635a5c}
+.hero-aside__bottom b{font-size:18px;color:var(--ink);display:block}.hero-aside__bottom>span:first-child{display:block}.hero-aside__bottom>span:last-child{text-align:right}
+.section{padding:88px 0;scroll-margin-top:80px}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:33px}
+.section-heading h2{font-size:clamp(32px,4vw,46px);line-height:1.14;letter-spacing:-.05em;margin:13px 0 0;font-weight:750}
+.section-heading__note{max-width:385px;margin:0;color:#625c5d;font-size:14px;line-height:1.73}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.choice{border:1px solid var(--stroke);background:var(--white);box-shadow:var(--shadow);border-radius:20px;padding:33px;position:relative;transition:transform .25s,border-color .25s,box-shadow .25s}
+.choice:hover{transform:translateY(-3px);border-color:#c9b6ba;box-shadow:0 14px 32px rgba(31,26,28,.065)}
+.choice__count{display:inline-flex;align-items:center;font-size:13px;letter-spacing:.09em;color:var(--wine);font-weight:800;border-bottom:2px solid var(--wine);padding-bottom:5px}
+.choice h3{font-size:27px;letter-spacing:-.045em;line-height:1.2;margin:18px 0 14px;font-weight:750}
+.choice__type{color:var(--wine);font-size:13px;font-weight:650;line-height:1.55;margin-bottom:15px}
+.choice p{margin:0;color:#645f60;line-height:1.75;font-size:14px}
+.choice__footer{border-top:1px solid var(--stroke);margin-top:24px;padding-top:17px;font-size:13px;line-height:1.55;color:#555152}
+.choice__footer strong{display:block;color:var(--ink);margin-bottom:3px}
+.section--episodes{background:#fff;border-block:1px solid var(--stroke)}
+.section--episodes .section-heading{margin-bottom:27px}
+.variant-tabs{position:sticky;top:76px;z-index:12;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:9px;margin-bottom:35px;border:1px solid var(--stroke);border-radius:16px;background:rgba(248,247,245,.97);backdrop-filter:blur(12px);box-shadow:0 6px 18px rgba(31,26,28,.04)}
+.variant-tab{display:flex;align-items:center;justify-content:flex-start;gap:13px;width:100%;border:1px solid transparent;background:transparent;border-radius:11px;padding:15px 20px;text-align:left;cursor:pointer;color:var(--muted);transition:all .2s}
+.variant-tab__num{font-size:21px;line-height:1;font-weight:800;color:inherit;letter-spacing:-.05em}
+.variant-tab__text{font-size:14px;font-weight:700;line-height:1.3}
+.variant-tab[aria-selected="true"]{background:var(--wine);color:#fff;box-shadow:0 5px 12px rgba(80,33,46,.11)}
+.variant-tab:not([aria-selected="true"]):hover{border-color:var(--stroke-strong);background:#fff;color:var(--ink)}
+.concept-panel[hidden]{display:none}
+.concept-panel__intro{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:end;margin:0 0 29px;padding:0 2px}
+.concept-panel__intro h3{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.045em;margin:5px 0 8px;font-weight:740}
+.concept-panel__intro p{color:#666061;font-size:14px;line-height:1.7;margin:0}
+.panel-note{padding:17px 19px;border:1px solid #eadbdd;border-radius:12px;color:#5d5255;background:#faf6f6;font-size:13px;line-height:1.65}
+.panel-note strong{color:var(--wine-dark)}
+.episodes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;align-items:stretch}
+.episode{display:flex;flex-direction:column;padding:26px 26px 24px;border:1px solid var(--stroke);background:#fff;border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.episode--last{grid-column:1/-1;border-color:#d9c7cb;background:linear-gradient(140deg,#fff 62%,#fcf8f9)}
+.episode__head{display:flex;align-items:flex-start;gap:15px;padding-bottom:18px;border-bottom:1px solid #ece7e5}
+.episode__number{flex:none;border:1px solid #e2d4d6;border-radius:10px;color:var(--wine);height:47px;width:47px;display:grid;place-items:center;font-size:21px;font-weight:780;letter-spacing:-.04em;background:#fcfaf9}
+.episode__identity{min-width:0}
+.overline{font-size:11px;color:#8b8182;font-weight:600;line-height:1.3}.dot-sep{padding:0 2px;color:#b0a7a8}
+.episode__head h3{font-size:20px;font-weight:735;letter-spacing:-.035em;line-height:1.3;margin:5px 0 0}
+.episode__parts{display:flex;flex-direction:column;gap:13px;flex:1;padding-top:18px}
+.episode__part p{margin:0;font-size:13.2px;line-height:1.63;color:#535052}
+.episode__part .episode__label{display:flex;align-items:center;gap:8px;text-transform:uppercase;font-size:10px;letter-spacing:.105em;color:var(--wine);font-weight:820;margin:0 0 6px}
+.episode__label-mark{width:5px;height:5px;background:var(--wine);border-radius:50%;display:block}
+.episode__part--ending{background:#f9f5f5;border:1px solid #f0e9e9;border-radius:11px;padding:12px 13px;margin-top:auto}
+.episode__part--ending p:last-child{font-weight:650;color:#31282b}
+.episode--last .episode__parts{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:17px;align-items:start}
+.episode--last .episode__part--ending{margin-top:0}
+.review{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.review__card{padding:26px;background:#fff;border:1px solid var(--stroke);border-radius:18px;box-shadow:var(--shadow)}
+.review__card .review__number{font-size:12px;color:var(--wine);font-weight:750;letter-spacing:.09em}
+.review__card h3{font-size:21px;letter-spacing:-.035em;margin:9px 0 12px}
+.review__card p{font-size:14px;color:#575253;line-height:1.75;margin:0}
+.review__meta{border-top:1px solid var(--stroke);margin-top:21px;padding-top:16px;color:#575253;font-size:13px;line-height:1.7}
+.review__meta b{color:var(--wine)}
+.questions{border:1px solid #d8cace;background:#fff;box-shadow:var(--shadow);border-radius:20px;padding:35px;margin-top:25px}
+.questions__heading{font-size:21px;letter-spacing:-.03em;margin:0 0 19px}
+.questions ol{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.questions li{display:grid;grid-template-columns:36px 1fr;gap:15px;color:#4e494a;font-size:14px;line-height:1.75}
+.questions li span{font-size:13px;color:var(--wine);font-weight:800}
+.footer{padding:42px 0 60px;border-top:1px solid var(--stroke);display:flex;align-items:flex-end;justify-content:space-between;gap:30px;color:#787273;font-size:12px;line-height:1.7}
+.footer b{color:#454043;font-size:16px;display:block;margin-bottom:4px}
+.footer__right{text-align:right}
+@media(min-width:1300px){.hero{padding-block:115px}}
+@media(max-width:920px){.hero{gap:28px;grid-template-columns:1fr 260px}.hero-aside{min-height:330px}.hero-aside__num{font-size:126px}.episode--last .episode__parts{display:flex;gap:13px}.concept-panel__intro{grid-template-columns:1fr}.panel-note{margin-top:0}}
+@media(max-width:710px){
+ .shell{width:calc(100% - 40px)}.topbar{height:64px}.logo{font-size:16px;gap:9px}.logo__monogram{width:32px;height:32px;font-size:16px}.logo__minor{display:none}.nav{gap:13px}.nav a{font-size:12px}
+ .hero{padding:58px 0 63px;grid-template-columns:1fr;gap:34px}.hero h1{font-size:clamp(43px,10.4vw,66px);margin:19px 0 21px}.hero__desc{font-size:16px;margin-bottom:26px}.hero-aside{min-height:165px;border-radius:16px;padding:23px 26px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}.hero-aside::before{inset:12px}.hero-aside__num{grid-column:2;grid-row:1/3;font-size:105px;line-height:.9;margin:0 12px 0 0}.hero-aside__top{font-size:11px}.hero-aside__bottom{grid-column:1;display:flex;flex-direction:column;align-items:start;gap:0}.hero-aside__bottom b{font-size:17px}.hero-aside__bottom>span:last-child{text-align:left;margin-top:4px}
+ .section{padding:61px 0}.section-heading{flex-direction:column;align-items:start;gap:12px;margin-bottom:24px}.section-heading__note{max-width:none}.section-heading h2{font-size:34px}
+ .choice-grid{grid-template-columns:1fr;gap:13px}.choice{padding:24px;border-radius:16px}.choice h3{font-size:25px}.choice__footer{margin-top:17px;padding-top:13px}
+ .variant-tabs{top:64px;margin:0 0 23px;gap:6px;padding:6px;border-radius:12px}.variant-tab{padding:11px 10px;gap:8px;border-radius:8px}.variant-tab__num{font-size:17px}.variant-tab__text{font-size:12px}
+ .concept-panel__intro{grid-template-columns:1fr;gap:14px;margin-bottom:20px}.concept-panel__intro h3{font-size:27px}
+ .episodes-grid{grid-template-columns:1fr;gap:12px}.episode{padding:23px 20px 20px;border-radius:15px}.episode--last{grid-column:auto}.episode__head{gap:12px;padding-bottom:14px}.episode__head h3{font-size:19px}.episode__parts{padding-top:14px;gap:12px}.episode__part p{font-size:13.3px}
+ .review{grid-template-columns:1fr;gap:12px;margin-top:24px}.review__card{padding:23px}.questions{padding:23px;margin-top:18px}.questions li{grid-template-columns:28px 1fr;gap:8px}
+ .footer{padding:30px 0 45px;flex-direction:column;align-items:start;gap:12px}.footer__right{text-align:left}
+}
+@media(max-width:385px){.shell{width:calc(100% - 32px)}.nav a:nth-child(1){display:none}.variant-tab__text{font-size:11px}.hero h1{font-size:43px}.tag{font-size:11px;padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{
+ .topbar,.variant-tabs{display:none!important}
+ html,body{background:#fff}
+ .shell{max-width:none;width:100%}
+ .hero{padding:12mm 0;grid-template-columns:1fr;min-height:120mm}
+ .hero-aside{display:none}
+ .section{padding:12mm 0}.choice,.episode,.review__card,.questions{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+ .concept-panel[hidden]{display:block!important}.concept-panel{break-before:page;page-break-before:always}.concept-panel__intro{display:block}
+ .episodes-grid{display:grid;grid-template-columns:1fr 1fr}.episode--last{grid-column:1/-1}.episode--last .episode__parts{display:flex}
+ .footer{display:none}
+}
+
+/* Layout refinement — unified 4px spacing scale; visual identity and content retained. */
+:root{
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:20px;--space-6:24px;--space-7:28px;--space-8:32px;
+  --space-10:40px;--space-12:48px;--space-14:56px;--space-16:64px;
+  --section-space:84px;--card-pad:32px;
+}
+/* Main reading path: introduction -> concept comparison -> episode list -> conclusion. */
+.hero{padding:80px 0 84px;gap:52px;grid-template-columns:minmax(0,1.35fr) minmax(280px,.72fr)}
+.hero h1{margin:24px 0 22px;letter-spacing:-.045em;line-height:1.07}
+.hero__desc{margin:0 0 28px;max-width:58ch;line-height:1.7}
+.tags{gap:8px}
+.tag{padding:8px 12px}
+.hero-aside{min-height:320px;padding:28px;gap:20px;justify-content:space-between}
+.hero-aside::before{inset:18px}
+.hero-aside__num{font-size:145px;line-height:.82;margin-left:-12px}
+.hero-aside__bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;font-size:12px}
+.hero-aside__bottom>span:first-child{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+.hero-aside__bottom>span:last-child{line-height:1.5}
+.hero-aside__bottom b{font-size:17px;line-height:1.25;display:block}
+.section{padding:var(--section-space) 0;scroll-margin-top:96px}
+.section-heading{gap:48px;align-items:end;margin-bottom:32px}
+.section-heading h2{margin-top:12px;letter-spacing:-.04em;line-height:1.17}
+.section-heading__note{max-width:36ch;line-height:1.7}
+.section-kicker{line-height:1.5}
+.choice-grid{gap:20px}
+.choice{display:flex;flex-direction:column;padding:var(--card-pad);min-height:300px}
+.choice h3{margin:20px 0 10px;line-height:1.22}
+.choice__type{margin:0 0 16px;line-height:1.55}
+.choice p{line-height:1.7}
+.choice__footer{margin-top:auto;padding-top:18px;transform:translateY(2px)}
+.choice__footer:before{content:'';display:block;height:14px}
+.choice__footer strong{margin-bottom:4px}
+/* The tabs belong to the episodes and stay accessible without squeezing their labels. */
+.section--episodes .section-heading{margin-bottom:32px}
+.variant-tabs{margin-bottom:36px;padding:8px;gap:8px}
+.variant-tab{min-height:60px;padding:14px 19px;gap:14px}
+.concept-panel__intro{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px;align-items:start;margin-bottom:30px;padding:0}
+.concept-panel__intro h3{margin:9px 0 10px}
+.concept-panel__intro p{max-width:56ch;line-height:1.7}
+.panel-note{padding:19px 21px;line-height:1.7}
+.episodes-grid{gap:20px;align-items:stretch}
+.episode{padding:27px 27px 26px;gap:0}
+.episode__head{gap:15px;align-items:center;padding-bottom:18px}
+.episode__number{width:46px;height:46px}
+.episode__head h3{margin-top:6px;line-height:1.3}
+.episode__parts{padding-top:20px;gap:18px}
+.episode__label{line-height:1.35}
+.episode__part .episode__label{margin-bottom:7px}
+.episode__part p{line-height:1.67;font-size:13.5px}
+.episode__part--ending{margin-top:auto;padding:15px 16px;border-radius:12px}
+.episode--last .episode__parts{gap:24px;grid-template-columns:1fr 1.4fr 1fr}
+.review{margin-top:32px;gap:20px}
+.review__card{padding:29px}
+.review__card h3{margin:12px 0 14px}
+.review__meta{margin-top:22px;padding-top:18px}
+.questions{margin-top:24px;padding:32px}
+.questions__heading{margin-bottom:20px}
+.questions ol{gap:18px}
+.questions li{grid-template-columns:32px minmax(0,1fr);gap:14px;line-height:1.7}
+.footer{padding:34px 0 50px}
+@media (max-width:920px){
+  .hero{grid-template-columns:minmax(0,1fr) 260px;gap:30px}
+  .hero-aside{min-height:290px;padding:25px}
+  .hero-aside__num{font-size:116px}
+  .concept-panel__intro{grid-template-columns:1fr;gap:18px}
+  .episode--last .episode__parts{display:flex;gap:18px}
+}
+@media (max-width:710px){
+  :root{--section-space:58px;--card-pad:24px}
+  .shell{width:calc(100% - 40px)}
+  .hero{grid-template-columns:1fr;gap:30px;padding:51px 0 56px}
+  .hero h1{font-size:clamp(43px,10.4vw,64px);margin:17px 0 18px;line-height:1.09;letter-spacing:-.04em}
+  .hero__desc{font-size:16px;line-height:1.68;margin-bottom:26px}
+  .hero-aside{min-height:158px;padding:22px 25px;gap:10px;grid-template-columns:minmax(0,1fr) 110px;grid-template-rows:auto auto;align-items:center}
+  .hero-aside::before{inset:12px}
+  .hero-aside__top{grid-column:1;grid-row:1;font-size:10px;line-height:1.4}
+  .hero-aside__num{grid-column:2;grid-row:1/3;font-size:99px;line-height:.9;margin:0 0 0 -2px;text-align:center}
+  .hero-aside__bottom{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}
+  .hero-aside__bottom>span:first-child{display:flex;flex-direction:column;gap:4px;line-height:1.4}
+  .hero-aside__bottom b{font-size:17px;line-height:1.2}
+  .hero-aside__bottom>span:last-child{margin:0;text-align:left;font-size:11px;line-height:1.45}
+  .section{padding:58px 0;scroll-margin-top:72px}
+  .section-heading{gap:13px;margin-bottom:25px;align-items:flex-start}
+  .section-heading h2{margin-top:10px;font-size:clamp(30px,8vw,36px)}
+  .section-heading__note{max-width:60ch;line-height:1.67}
+  .choice-grid{gap:14px}
+  .choice{padding:24px;min-height:0}
+  .choice h3{margin:17px 0 9px}
+  .choice__type{margin-bottom:13px}
+  .choice p{line-height:1.7}
+  .choice__footer{margin-top:22px;padding-top:16px;transform:none}
+  .choice__footer:before{display:none}
+  .section--episodes .section-heading{margin-bottom:24px}
+  .variant-tabs{margin:0 0 28px;padding:6px;gap:6px}
+  .variant-tab{min-height:56px;gap:9px;padding:12px 11px}
+  .variant-tab__text{font-size:12px;line-height:1.3}
+  .concept-panel__intro{gap:16px;margin-bottom:27px}
+  .concept-panel__intro h3{margin:8px 0 8px;font-size:28px}
+  .panel-note{padding:16px 18px}
+  .episodes-grid{gap:15px}
+  .episode{padding:22px 21px 21px}
+  .episode__head{gap:13px;padding-bottom:17px}
+  .episode__number{width:43px;height:43px;font-size:20px}
+  .episode__head h3{margin-top:5px;font-size:19px}
+  .episode__parts{padding-top:18px;gap:17px}
+  .episode__part p{font-size:13.6px;line-height:1.66}
+  .episode__part .episode__label{margin-bottom:7px}
+  .episode__part--ending{margin-top:2px;padding:15px 15px}
+  .episode--last .episode__parts{gap:17px}
+  .review{gap:14px;margin-top:25px}
+  .review__card{padding:24px}
+  .review__card h3{margin:10px 0 12px}
+  .review__meta{margin-top:18px;padding-top:15px}
+  .questions{padding:24px;margin-top:21px}
+  .questions__heading{margin-bottom:20px}
+  .questions ol{gap:17px}
+  .questions li{grid-template-columns:28px minmax(0,1fr);gap:11px}
+  .footer{padding:32px 0 44px;gap:15px}
+}
+@media(max-width:385px){
+  .shell{width:calc(100% - 32px)}
+  .hero h1{font-size:43px}
+  .hero-aside{padding:21px 19px;grid-template-columns:minmax(0,1fr) 90px}
+  .hero-aside__num{font-size:86px}
+  .variant-tab{padding:11px 9px;gap:7px}
+  .variant-tab__text{font-size:11px}
+  .episode{padding:20px 18px}
+}
+
+</style></head>
+<body>
+<header class="topbar"><div class="shell"><a class="logo" href="#top" aria-label="Нино и её призраки — к началу"><span class="logo__monogram">Н</span><span>Нино <span class="logo__minor">/ Сценарные концепции</span></span></a><nav class="nav" aria-label="Навигация"><a href="#about">Концепции</a><a href="#series">Серии</a><a href="#compare">Сравнение</a></nav></div></header>
+<main id="top" class="shell">
+<section class="hero" aria-labelledby="hero-title"><div><div class="eyebrow">По мотивам романа Анны Теплицкой</div><h1 id="hero-title">Нино<br><span>и её призраки</span></h1><p class="hero__desc">Два сценарных взгляда на одну историю — от внутренних переживаний до острого любовного конфликта. Выбираем основу нейросериала и обсуждаем, что можно объединить.</p><div class="tags"><span class="tag">7 серий в каждом варианте</span><span class="tag">1,5–3 минуты</span><span class="tag">Вертикальный 9:16</span></div></div><div class="hero-aside" aria-label="Две концепции, семь серий"><span class="hero-aside__top">Сценарная разработка</span><span class="hero-aside__num">07</span><span class="hero-aside__bottom"><span><b>2 варианта</b>Одна история</span><span>Для обсуждения<br>с автором</span></span></div></section>
+<section class="section" id="about"><div class="section-heading"><div><div class="section-kicker">Концептуальная развилка</div><h2>Одна история.<br>Два взгляда на неё.</h2></div><p class="section-heading__note">Оба варианта сохраняют неоднозначный характер Нино и конфликт между семьёй, любовью и собственными желаниями. Меняется угол зрения и способ вовлечения зрителя.</p></div>
+<div class="choice-grid">
+<article class="choice"><span class="choice__count">ВАРИАНТ 01</span><h3>Призраки прошлого</h3><div class="choice__type">Психологическая драма · память · выбор</div><p>Ближе к внутреннему содержанию романа: гипноз, воспоминания, переосмысление брака и скрытые переживания. Атмосферный и визуально необычный подход.</p><div class="choice__footer"><strong>Главный вопрос</strong>Можно ли доверять собственной памяти?</div></article>
+<article class="choice"><span class="choice__count">ВАРИАНТ 02</span><h3>Третий лишний</h3><div class="choice__type">Отношения · провокация · семейная интрига</div><p>Более динамичная история про мужа, любовника и двойные стандарты. Неожиданные решения героев, провокационные сцены и сильные эмоциональные повороты.</p><div class="choice__footer"><strong>Главный вопрос</strong>Что случится, когда Нино решит сделать выбор?</div></article>
+</div></section>
+<section class="section section--episodes" id="series" aria-labelledby="series-heading"><div class="section-heading"><div><div class="section-kicker">Семь серий в каждом подходе</div><h2 id="series-heading">Сценарии по сериям</h2></div><p class="section-heading__note">Переключай варианты ниже. У каждой серии выделены стартовый хук, ключевые события и финальная интрига.</p></div>
+<div class="variant-tabs" role="tablist" aria-label="Выбери сценарный вариант"><button class="variant-tab" id="tab-1" type="button" role="tab" aria-selected="true" aria-controls="panel-1" data-target="1"><span class="variant-tab__num">01</span><span class="variant-tab__text">Призраки прошлого</span></button><button class="variant-tab" id="tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel-2" data-target="2"><span class="variant-tab__num">02</span><span class="variant-tab__text">Третий лишний</span></button></div>
+<div id="panel-1" class="concept-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><div class="concept-panel__intro"><div><div class="section-kicker">Вариант 01</div><h3>Призраки прошлого</h3><p>В фокусе — внутренняя перемена Нино, работа памяти и осознание того, как она воспринимает собственную жизнь.</p></div><div class="panel-note"><strong>Особенность:</strong> гипноз и двери воспоминаний выступают визуальной метафорой памяти. Это не буквальное фэнтези, но наиболее условный из двух вариантов.</div></div><div class="episodes-grid"><article class="episode">
+      <div class="episode__head"><div class="episode__number">01</div><div class="episode__identity"><span class="overline">Серия 01 <span class="dot-sep">·</span> Главы 1–3</span><h3>Не с мужем</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>На приёме Нино признаётся психологу в большой любви — и с улыбкой уточняет, что речь вовсе не о муже.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>За внешним благополучием скрываются усталость от брака, постоянные ссоры и тайная связь. Ночные видения тревожат Нино сильнее, чем она готова признать.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Психолог советует обратиться к гипнологу. Нино неожиданно решает попробовать.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">02</div><div class="episode__identity"><span class="overline">Серия 02 <span class="dot-sep">·</span> Мотивы глав 7, 48–49</span><h3>Случайная встреча</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Нино знакомится с молодым мужчиной при обстоятельствах, которые скорее подходят для ссоры, чем для романа.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Неловкая ситуация с автомобилем превращается в знакомство с обаятельным Ником. Между ними вспыхивает притяжение — живое, дерзкое, почти опасное. Нино видит в этом шанс вырваться из однообразия.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Ник сообщает, что женат. Это не останавливает Нино.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">03</div><div class="episode__identity"><span class="overline">Серия 03 <span class="dot-sep">·</span> Мотивы глав 6, 11–12</span><h3>Коридор воспоминаний</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Нино открывает глаза — вокруг бесконечный коридор, а вдоль стен десятки разных дверей.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Во время гипноза Николай Васильевич предлагает ей искать ответы не в настоящем, а в собственной памяти. Двери ведут к важным моментам жизни — ярким и давно забытым.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино видит свадебную арку. За ней слышится музыка. Она делает шаг внутрь.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">04</div><div class="episode__identity"><span class="overline">Серия 04 <span class="dot-sep">·</span> Мотивы глав 13–14</span><h3>Ты никогда не пожалеешь</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Перед Нино — её молодой жених, совершенно не похожий на мужчину, которого она привыкла видеть дома.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Проживая свадьбу заново, Нино ощущает свою прежнюю любовь, тревогу и счастье. Она впервые допускает, что годы спустя помнит их отношения совсем иначе, чем переживала.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>После сеанса Нино смотрит на Алексея по-новому. В этот момент приходит сообщение от Ника.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">05</div><div class="episode__identity"><span class="overline">Серия 05 <span class="dot-sep">·</span> Мотивы главы 22</span><h3>Моя сестра</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Нино спрашивает Ника, знает ли он хотя бы имена её детей. Он не может ответить.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Иллюзия близости даёт трещину. Затем в квартиру Ника приходит другая девушка — и он представляет Нино своей сестрой. Она вынуждена поддержать ложь, чтобы не раскрыть собственную тайну.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино остаётся одна и впервые чувствует себя лишней в этих отношениях.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">06</div><div class="episode__identity"><span class="overline">Серия 06 <span class="dot-sep">·</span> Мотивы поздних глав</span><h3>Этого не было</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>В очередном гипнотическом сеансе Нино переживает эпизод, которого, как ей кажется, в её жизни не было.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Пока отношения с Ником разрушаются, Нино возвращается в память за ответами. Но видение связано с Алексеем и пугает её: это не похоже ни на воспоминание, ни на обычный сон.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино задаётся вопросом: могла ли она увидеть не прошлое, а будущее?</p></div>
+      </div>
+    </article><article class="episode episode--last">
+      <div class="episode__head"><div class="episode__number">07</div><div class="episode__identity"><span class="overline">Серия 07 <span class="dot-sep">·</span> Мотивы глав 43, 59, 61</span><h3>Красная дверь</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>В коридоре воспоминаний вновь появляется красная дверь, которой Нино прежде боялась.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Нино всё яснее замечает собственные ошибки и пустоту связи с Ником. Наконец она решается открыть дверь. За ней — тревожное пространство и письмо, написанное знакомым почерком.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино начинает читать. Мы видим её потрясение, но не узнаём содержания письма.</p></div>
+      </div>
+    </article></div></div>
+<div id="panel-2" class="concept-panel" role="tabpanel" aria-labelledby="tab-2" tabindex="0" hidden><div class="concept-panel__intro"><div><div class="section-kicker">Вариант 02</div><h3>Третий лишний</h3><p>В фокусе — семейная интрига, отношения Нино с мужем и любовником, эмоциональные последствия её решений.</p></div><div class="panel-note"><strong>Особенность:</strong> события из романа переставлены ради динамики, а некоторые переходные сцены предложены как экранное усиление. Финальный ответ книги не раскрываем.</div></div><div class="episodes-grid"><article class="episode">
+      <div class="episode__head"><div class="episode__number">01</div><div class="episode__identity"><span class="overline">Серия 01 <span class="dot-sep">·</span> Мотив главы 50</span><h3>Муж пригласил его сам</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Муж Нино отвечает на звонок незнакомца: «Как пропала? Она рядом со мной».</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Ник выходит на связь с Алексеем под предлогом беспокойства о Нино. Она в ужасе понимает, кто звонит. Муж неожиданно предлагает гостю приехать. Через короткие сцены раскрывается опасное притяжение Нино и Ника.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Звонок в дверь. Алексей открывает. На пороге — любовник Нино.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">02</div><div class="episode__identity"><span class="overline">Серия 02 <span class="dot-sep">·</span> Мотив главы 50</span><h3>Третий лишний</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Нино ждёт скандала. Но её муж и любовник неожиданно находят общий язык.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Мужчины разговаривают и смеются, а Нино пытается угадать, что происходит. Стоит Алексею выйти, как напряжение между Нино и Ником прорывается. Муж возвращается в самый неподходящий момент.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Алексей видит их вместе. Его реакция удивляет даже Нино.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">03</div><div class="episode__identity"><span class="overline">Серия 03 <span class="dot-sep">·</span> Мотивы отношений Нино и Ника</span><h3>Любовь без правил</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>У Нино есть любящий муж, обеспеченная жизнь и любовник. Почему же она несчастна?</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Снаружи всё выглядит как выигрышная комбинация. Но Ник женат, исчезает в поездках и не скрывает интереса к другим женщинам. Нино начинает понимать: свобода в этих отношениях есть прежде всего у него.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>На встрече она спрашивает, знает ли Ник хоть что-нибудь о её настоящей жизни.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">04</div><div class="episode__identity"><span class="overline">Серия 04 <span class="dot-sep">·</span> Мотив главы 22</span><h3>Моя сестра</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>«Ты хотя бы знаешь, как зовут моих детей?» Ник теряется.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Встреча превращается в ссору. Позже появляется другая женщина. На её вопрос Ник спокойно объявляет Нино своей сестрой — и продолжает общаться с гостьей, словно Нино здесь случайно.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино остаётся на кухне одна. Кем она на самом деле стала для него?</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">05</div><div class="episode__identity"><span class="overline">Серия 05 <span class="dot-sep">·</span> Книжные мотивы + предлагаемое усиление</span><h3>Образцовый муж</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>После очередного унижения Нино замечает то, что годами игнорировала: Алексей всё ещё заботится о семье.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Дети, совместный дом, внимание мужа — всё предстаёт в ином свете. Нино пробует сблизиться с Алексеем, но его работа и недоступность вызывают у неё новую тревогу. Для усиления напряжения предлагаем добавить короткую сцену с неотвеченным звонком.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино впервые всерьёз допускает: возможно, у мужа есть собственная тайна.</p></div>
+      </div>
+    </article><article class="episode">
+      <div class="episode__head"><div class="episode__number">06</div><div class="episode__identity"><span class="overline">Серия 06 <span class="dot-sep">·</span> Мотив поздних глав</span><h3>А если он тоже?</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Подруга признаётся: она видела Алексея в Петербурге, когда тот якобы находился в командировке.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Теперь Нино смотрит на его отсутствие иначе. Её давняя уверенность в верности мужа пошатнулась. Короткий эпизод гипнотерапии возвращает её к счастливому началу брака — и делает сегодняшний выбор ещё мучительнее.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Нино понимает, что рискует потерять человека, которого считала своей опорой.</p></div>
+      </div>
+    </article><article class="episode episode--last">
+      <div class="episode__head"><div class="episode__number">07</div><div class="episode__identity"><span class="overline">Серия 07 <span class="dot-sep">·</span> По мотивам финальных глав</span><h3>Пока не поздно</h3></div></div>
+      <div class="episode__parts">
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Хук</p><p>Нино осознаёт, что принимала страсть к Нику за любовь, и впервые выбирает не его.</p></div>
+        <div class="episode__part"><p class="episode__label"><span class="episode__label-mark"></span> Развитие</p><p>Она уходит от Ника и спешит домой, готовая поговорить с Алексеем и начать всё заново. В голове — воспоминания о лучших моментах их брака. Ей кажется, что ещё не поздно.</p></div>
+        <div class="episode__part episode__part--ending"><p class="episode__label"><span class="episode__label-mark"></span> Клиффхэнгер</p><p>Дома Нино слышит звук закрывающегося чемодана. Алексей стоит с собранными вещами. «Ты куда?» — затемнение.</p></div>
+      </div>
+    </article></div></div>
+</section>
+<section class="section" id="compare"><div class="section-heading"><div><div class="section-kicker">Перед выбором</div><h2>Что сохраняем.<br>Что усиливаем.</h2></div><p class="section-heading__note">Необязательно выбирать сценарий целиком. Можно сохранить динамичный старт второго и взять из первого психологическую глубину и отдельные визуальные решения.</p></div>
+<div class="review"><article class="review__card"><div class="review__number">01 / ПРОШЛОЕ</div><h3>Ближе к внутреннему миру</h3><p>Зритель лучше узнает психологию Нино, мотивы из оригинального романа, гипноз и тему памяти.</p><div class="review__meta"><b>Что обсудить:</b> не будет ли история слишком спокойной и условной для коротких вертикальных серий?</div></article><article class="review__card"><div class="review__number">02 / ОТНОШЕНИЯ</div><h3>Сильнее эмоциональный конфликт</h3><p>Острый старт, зрительские споры о героях, напряжение между мужем, любовником и самой Нино.</p><div class="review__meta"><b>Что обсудить:</b> насколько свободно мы можем менять порядок сцен, не теряя авторский смысл?</div></article></div>
+<div class="questions"><h3 class="questions__heading">Вопросы для обсуждения с Анной</h3><ol><li><span>01</span>Какой подход ближе тебе по атмосфере и характеру Нино?</li><li><span>02</span>Какие сцены из книги обязательно должны остаться, а какие можно сократить или переставить?</li><li><span>03</span>Хочется ли смешать два сценария: драматургию второго и внутреннюю глубину первого?</li></ol></div>
+</section>
+</main><footer class="footer shell"><div><b>Нино и её призраки</b>Сценарная концепция нейросериала по мотивам романа Анны Теплицкой</div><div class="footer__right">Рабочая версия для обсуждения<br>Октябрь 2026</div></footer>
+<script>
+(function(){
+  const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels=Array.from(document.querySelectorAll('[role="tabpanel"]'));
+  function activate(id, updateHash){
+    tabs.forEach(t=>{const isOn=t.dataset.target===id;t.setAttribute('aria-selected',String(isOn));t.tabIndex=isOn?0:-1;});
+    panels.forEach(p=>{p.hidden=p.id!=='panel-'+id;});
+    if(updateHash&&window.history&&history.replaceState){history.replaceState(null,'','#variant-'+id);}
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>activate(tab.dataset.target,true));
+    tab.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+      e.preventDefault();
+      let next=e.key==='Home'?0:e.key==='End'?tabs.length-1:e.key==='ArrowRight'?(i+1)%tabs.length:(i+tabs.length-1)%tabs.length;
+      activate(tabs[next].dataset.target,true);tabs[next].focus();
+    });
+  });
+  activate(location.hash==='#variant-2'?'2':'1',false);
+})();
+</script></body></html>
